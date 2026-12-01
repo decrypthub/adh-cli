@@ -12,13 +12,13 @@ adh connect 127.0.0.1:8088
 adh devices
 ```
 
-源码在 [decrypthub/adh-cli](https://github.com/decrypthub/adh-cli)，PyPI 包名是 [android-decrypt-hub](https://pypi.org/project/android-decrypt-hub/)。产品仓库是 [AndroidDecryptHub](https://github.com/decrypthub/AndroidDecryptHub)。当前版本 **0.2.0**。
+源码在 [decrypthub/adh-cli](https://github.com/decrypthub/adh-cli)，PyPI 包名是 [android-decrypt-hub](https://pypi.org/project/android-decrypt-hub/)。产品仓库是 [AndroidDecryptHub](https://github.com/decrypthub/AndroidDecryptHub)。当前版本 **0.2.1**。
 
 Host ADH Daemon 的完整连接认证与 TLS 尚未实现，P1 的 operator 凭据只协调人类控制权。只在可信局域网里使用，不要暴露到公网。不要把 HTTP `/mcp` 直接配进 MCP 客户端。
 
-## P1 持久任务与接管（源码待发布）
+## P1 持久任务与接管
 
-本分支与 AndroidDecryptHub 的 P1 Host 配套，尚未发布到 PyPI；不会升级或重启已有 Host。新 Host 的写入要求 `_operation` 中的 expectedRevision/controlEpoch/hostEpoch，旧无版本写调用会返回 CONTROL_REQUIRED。普通读取与 stdio 透传仍兼容；AI 需要明确观察版本后提交。统一执行层与状态定义见产品仓库 `docs/P1_OPERATIONS.md`。
+本分支与 AndroidDecryptHub 的 P1 Host 配套，已随 0.2.1 发布到 PyPI；不会升级或重启已有 Host。新 Host 的写入要求 `_operation` 中的 expectedRevision/controlEpoch/hostEpoch，旧无版本写调用会返回 CONTROL_REQUIRED。普通读取与 stdio 透传仍兼容；AI 需要明确观察版本后提交。统一执行层与状态定义见产品仓库 `docs/P1_OPERATIONS.md`。
 
 ```bash
 adh tasks create --title "请求分析" --endpoint 127.0.0.1:18088 --json
